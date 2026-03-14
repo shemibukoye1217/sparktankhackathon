@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SPARKTANK — Powered by Lenovo</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --gold: #E2231A;
+  --gold-deep: #B01A13;
+  --gold-light: #fde8e7;
+  --shark: #0A0A0A;
+  --shark2: #141414;
+  --shark3: #1E1E1E;
+  --card-bg: #111111;
+  --card-border: rgba(226,35,26,0.2);
+  --text: #F5F5F5;
+  --text-muted: #888;
+  --red: #E2231A;
+  --green: #2ECC71;
+  --blue: #3B9EFF;
+  --purple: #9B59B6;
+  --teal: #1ABC9C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#0A0A0A;color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* ─── HERO ─── */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:2rem;
+  background:radial-gradient(ellipse at 50% 30%, rgba(226,35,26,0.13) 0%, transparent 60%),
+             radial-gradient(ellipse at 80% 80%, rgba(226,35,26,0.06) 0%, transparent 40%),
+             #0A0A0A;
+  position:relative;overflow:hidden;
+}
+#hero::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 49px,rgba(226,35,26,0.04) 50px),
+             repeating-linear-gradient(90deg,transparent,transparent 49px,rgba(226,35,26,0.04) 50px);
+  pointer-events:none;
+}
+.logo-mark{font-family:'Barlow Condensed',sans-serif;font-size:clamp(4rem,14vw,10rem);letter-spacing:0.06em;
+  background:linear-gradient(135deg,#E2231A 0%,#FF4D44 40%,#B01A13 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:0.9;text-shadow:none;}
+.logo-sub{font-size:clamp(0.8rem,2vw,1.1rem);letter-spacing:0.35em;color:var(--gold);opacity:0.7;margin-top:0.5rem;text-transform:uppercase;}
+.hero-tagline{font-size:clamp(1rem,2.5vw,1.35rem);color:var(--text-muted);margin:2rem auto 0;max-width:520px;line-height:1.7;font-weight:300;}
+.hero-cta{margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn-primary{background:var(--gold);color:#0D0D0D;font-family:'Inter',sans-serif;font-weight:600;font-size:1rem;
+  padding:0.85rem 2.2rem;border:none;border-radius:3px;cursor:pointer;letter-spacing:0.04em;
+  transition:transform 0.15s,box-shadow 0.15s;text-transform:uppercase}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(226,35,26,0.4)}
+.btn-ghost{background:transparent;color:var(--gold);font-family:'Inter',sans-serif;font-weight:500;font-size:1rem;
+  padding:0.85rem 2.2rem;border:1.5px solid rgba(226,35,26,0.4);border-radius:3px;cursor:pointer;
+  transition:border-color 0.15s,background 0.15s;letter-spacing:0.04em;text-transform:uppercase}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(226,35,26,0.08)}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:var(--text-muted);font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* ─── SHARKS ROW ─── */
+.sharks-intro{padding:4rem 2rem 2rem;text-align:center}
+.sharks-intro h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:0.08em;color:var(--gold);margin-bottom:0.5rem}
+.sharks-intro p{color:var(--text-muted);font-size:1rem;max-width:520px;margin:0 auto}
+.sharks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;padding:1.5rem 2rem 3rem;max-width:1100px;margin:0 auto}
+.shark-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:6px;padding:1.4rem 1rem 1rem;text-align:center;position:relative;overflow:hidden;transition:border-color 0.2s,transform 0.2s;cursor:pointer}
+.shark-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.shark-card.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.shark-avatar{width:64px;height:64px;border-radius:50%;margin:0 auto 0.8rem;display:flex;align-items:center;justify-content:center;font-size:1.8rem;border:2px solid}
+.shark-name{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;letter-spacing:0.05em;color:var(--text)}
+.shark-title{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.12em;margin-top:0.2rem;opacity:0.6}
+.shark-desc{font-size:0.8rem;color:var(--text-muted);margin-top:0.7rem;line-height:1.5}
+
+/* ─── PITCH ZONE ─── */
+#pitch-zone{max-width:800px;margin:0 auto;padding:1rem 2rem 4rem}
+.zone-header{margin-bottom:2rem}
+.zone-header h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:0.08em;color:var(--gold)}
+.zone-header p{color:var(--text-muted);font-size:0.9rem;margin-top:0.4rem}
+
+.pitch-box{background:var(--card-bg);border:1px solid var(--card-border);border-radius:6px;overflow:hidden}
+.pitch-box textarea{width:100%;background:transparent;border:none;padding:1.4rem 1.5rem;color:var(--text);font-family:'Inter',sans-serif;font-size:1rem;line-height:1.7;resize:vertical;min-height:160px;outline:none}
+.pitch-box textarea::placeholder{color:var(--text-muted)}
+.pitch-actions{display:flex;align-items:center;justify-content:space-between;padding:0.8rem 1.2rem;border-top:1px solid var(--card-border);flex-wrap:wrap;gap:0.5rem}
+.mode-btns{display:flex;gap:0.5rem;flex-wrap:wrap}
+.mode-btn{background:transparent;border:1px solid rgba(255,255,255,0.1);border-radius:3px;color:var(--text-muted);font-size:0.78rem;padding:0.35rem 0.75rem;cursor:pointer;transition:all 0.15s;font-family:'Inter',sans-serif;letter-spacing:0.04em}
+.mode-btn:hover{border-color:var(--gold);color:var(--gold)}
+.mode-btn.active{border-color:var(--gold);color:var(--gold);background:rgba(226,35,26,0.08)}
+.submit-btn{background:var(--gold);color:#0D0D0D;border:none;border-radius:3px;padding:0.55rem 1.5rem;font-family:'Inter',sans-serif;font-weight:600;font-size:0.9rem;cursor:pointer;transition:transform 0.15s;letter-spacing:0.04em;text-transform:uppercase}
+.submit-btn:hover:not(:disabled){transform:translateY(-1px)}
+.submit-btn:disabled{opacity:0.4;cursor:default}
+
+/* ─── RESPONSES ─── */
+#responses{max-width:800px;margin:0 auto;padding:0 2rem}
+.response-block{background:var(--card-bg);border:1px solid var(--card-border);border-radius:6px;margin-bottom:1.2rem;overflow:hidden;animation:slideIn 0.35s ease}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.resp-header{display:flex;align-items:center;gap:0.8rem;padding:1rem 1.2rem;border-bottom:1px solid var(--card-border)}
+.resp-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;border:1.5px solid}
+.resp-meta{flex:1}
+.resp-name{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;letter-spacing:0.05em}
+.resp-tag{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;opacity:0.55}
+.resp-body{padding:1.2rem 1.4rem;font-size:0.95rem;line-height:1.75;white-space:pre-wrap;color:var(--text)}
+.resp-body.loading{color:var(--text-muted);font-style:italic}
+.resp-score{display:inline-block;background:rgba(226,35,26,0.1);border:1px solid rgba(226,35,26,0.3);border-radius:3px;padding:0.2rem 0.7rem;font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--gold);margin-left:auto}
+
+/* ─── RUBRIC ─── */
+#rubric-panel{max-width:800px;margin:0 auto;padding:2rem;display:none}
+.rubric-title{font-family:'Barlow Condensed',sans-serif;font-size:2rem;letter-spacing:0.08em;color:var(--gold);margin-bottom:1.2rem;text-align:center}
+.rubric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.8rem}
+.rubric-item{background:var(--card-bg);border:1px solid var(--card-border);border-radius:6px;padding:1rem}
+.rubric-dim{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);margin-bottom:0.5rem}
+.rubric-val{font-family:'Barlow Condensed',sans-serif;font-size:2rem;color:var(--gold)}
+.rubric-max{font-size:0.75rem;color:var(--text-muted)}
+.rubric-bar-bg{background:rgba(255,255,255,0.06);border-radius:2px;height:4px;margin-top:0.6rem;overflow:hidden}
+.rubric-bar{height:4px;border-radius:2px;background:var(--gold);transition:width 1s cubic-bezier(.4,0,.2,1)}
+.total-score-card{background:linear-gradient(135deg,rgba(226,35,26,0.12),rgba(226,35,26,0.04));border:1px solid rgba(226,35,26,0.4);border-radius:6px;padding:1.5rem;text-align:center;margin-top:1rem}
+.total-label{font-size:0.85rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--text-muted);margin-bottom:0.3rem}
+.total-num{font-family:'Barlow Condensed',sans-serif;font-size:4rem;color:var(--gold);line-height:1}
+.total-verdict{font-size:1rem;color:var(--text-muted);margin-top:0.5rem}
+
+/* ─── EXPORT ─── */
+#export-area{max-width:800px;margin:0 auto;padding:1rem 2rem 4rem;display:none;text-align:center}
+.export-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+.export-btn{background:var(--card-bg);border:1px solid var(--card-border);color:var(--text);padding:0.7rem 1.6rem;border-radius:3px;font-family:'Inter',sans-serif;font-weight:500;font-size:0.9rem;cursor:pointer;transition:border-color 0.15s,color 0.15s;letter-spacing:0.03em}
+.export-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ─── HISTORY ─── */
+#history-panel{max-width:800px;margin:0 auto;padding:1rem 2rem;display:none}
+.hist-header{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;letter-spacing:0.08em;color:var(--gold);margin-bottom:1rem}
+.hist-entry{background:var(--card-bg);border:1px solid var(--card-border);border-radius:6px;padding:1rem 1.2rem;margin-bottom:0.7rem;cursor:pointer;transition:border-color 0.15s}
+.hist-entry:hover{border-color:var(--gold)}
+.hist-idea{font-size:0.9rem;color:var(--text);margin-bottom:0.3rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-meta{font-size:0.75rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace}
+
+/* ─── LOADING SPARK ─── */
+.spark-loader{display:inline-flex;gap:5px;align-items:center;padding:0.5rem 0}
+.spark-dot{width:7px;height:7px;background:var(--gold);border-radius:50%;animation:sparkPulse 1.2s ease-in-out infinite}
+.spark-dot:nth-child(2){animation-delay:0.2s}
+.spark-dot:nth-child(3){animation-delay:0.4s}
+@keyframes sparkPulse{0%,80%,100%{transform:scale(0.6);opacity:0.3}40%{transform:scale(1);opacity:1}}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(226,35,26,0.15);display:flex;align-items:center;justify-content:space-between;padding:0.8rem 2rem}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;letter-spacing:0.1em;color:var(--gold);cursor:pointer}
+.nav-links{display:flex;gap:1.5rem}
+.nav-link{color:var(--text-muted);font-size:0.85rem;cursor:pointer;letter-spacing:0.05em;text-transform:uppercase;transition:color 0.15s}
+.nav-link:hover,.nav-link.active{color:var(--gold)}
+.nav-badge{background:var(--gold);color:#0D0D0D;font-size:0.65rem;font-weight:700;padding:0.1rem 0.4rem;border-radius:20px;margin-left:0.3rem;vertical-align:middle}
+
+/* ─── VERDICT BADGE ─── */
+.verdict-bomb{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:0.9rem;letter-spacing:0.1em;padding:0.25rem 0.8rem;border-radius:3px;margin-left:0.8rem}
+.verdict-hot{background:rgba(46,204,113,0.15);color:#2ECC71;border:1px solid rgba(46,204,113,0.4)}
+.verdict-warm{background:rgba(226,35,26,0.12);color:#E2231A;border:1px solid rgba(226,35,26,0.35)}
+.verdict-cold{background:rgba(229,70,70,0.15);color:var(--red);border:1px solid rgba(229,70,70,0.4)}
+
+/* ─── TOAST ─── */
+#toast{position:fixed;bottom:2rem;right:2rem;background:var(--card-bg);border:1px solid var(--gold);border-radius:6px;padding:0.9rem 1.4rem;color:var(--text);font-size:0.9rem;z-index:999;opacity:0;transform:translateY(10px);transition:all 0.3s;max-width:300px}
+#toast.show{opacity:1;transform:translateY(0)}
+
+/* ─── UTILITY ─── */
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(226,35,26,0.25),transparent);margin:1rem 0}
+.section-gap{height:3rem}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div style="position:fixed;top:0;left:0;right:0;height:3px;background:#E2231A;z-index:200"></div>
+
+<div id="toast"></div>
+
+<nav>
+  <div style="display:flex;align-items:center;gap:1rem;cursor:pointer" onclick="scrollTo(0,0)">
+    <svg viewBox="0 0 120 32" xmlns="http://www.w3.org/2000/svg" style="height:22px;flex-shrink:0">
+      <rect width="120" height="32" rx="2" fill="#E2231A"/>
+      <text x="60" y="23" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="white" letter-spacing="2">LENOVO</text>
+    </svg>
+    <div class="nav-logo">SPARKTANK</div>
+  </div>
+  <div class="nav-links">
+    <span class="nav-link active" onclick="showSection('pitch')">Pitch</span>
+    <span class="nav-link" onclick="showSection('history')">History <span class="nav-badge" id="hist-count">0</span></span>
+    <span class="nav-link" onclick="openQR()" style="background:#E2231A;color:white;padding:0.3rem 0.9rem;border-radius:3px;font-weight:600">Share QR</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="logo-mark">SPARKTANK</div>
+  <div class="logo-sub" style="letter-spacing:0.3em">Powered by Lenovo &nbsp;·&nbsp; Where Ideas Meet the Tank</div>
+  <p class="hero-tagline">Five expert AI personalities evaluate your startup idea — brutal honesty, creative vision, financial reality, and more.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="document.getElementById('pitch-zone').scrollIntoView({behavior:'smooth'})">Pitch Your Idea</button>
+    <button class="btn-ghost" onclick="loadDemo()">See a Demo</button>
+  </div>
+  <div class="scroll-hint">↓ scroll to pitch</div>
+</section>
+
+<!-- SHARKS INTRO -->
+<div class="sharks-intro">
+  <h2>Meet the Sharks</h2>
+  <p>Each shark evaluates your pitch from a unique angle. Select one or let all five weigh in.</p>
+</div>
+<div class="sharks-grid">
+  <div class="shark-card active" data-shark="all" onclick="selectShark(this)">
+    <div class="shark-avatar" style="border:none;padding:0"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:64px;border-radius:50%;display:block">
+  <circle cx="32" cy="32" r="32" fill="#1a1400"/>
+  <polygon points="36,10 20,34 30,34 28,54 44,30 34,30" fill="#E2231A" stroke="#E2231A" stroke-width="1" stroke-linejoin="round"/>
+</svg></div>
+    <div class="shark-name">ALL SHARKS</div>
+    <div class="shark-title">Full Panel</div>
+    <div class="shark-desc">Get every perspective at once for complete evaluation</div>
+  </div>
+  <div class="shark-card" data-shark="eric" onclick="selectShark(this)">
+    <div class="shark-avatar" style="border:none;padding:0"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:64px;border-radius:50%;display:block">
+  <circle cx="32" cy="32" r="32" fill="#1a2a3a"/>
+  <!-- shoulders -->
+  <ellipse cx="32" cy="72" rx="22" ry="14" fill="#1e3a5f"/>
+  <!-- neck -->
+  <rect x="27" y="47" width="10" height="8" rx="3" fill="#c8956c"/>
+  <!-- head -->
+  <ellipse cx="32" cy="32" rx="16" ry="18" fill="#c8956c"/>
+  <!-- hair -->
+  <ellipse cx="32" cy="17" rx="16" ry="8" fill="#2c2c2c"/>
+  <rect x="16" y="17" width="4" height="8" rx="2" fill="#2c2c2c"/>
+  <rect x="44" y="17" width="4" height="8" rx="2" fill="#2c2c2c"/>
+  <!-- ears -->
+  <ellipse cx="16" cy="33" rx="3" ry="4" fill="#b8845c"/>
+  <ellipse cx="48" cy="33" rx="3" ry="4" fill="#b8845c"/>
+  <!-- eyebrows -->
+  <path d="M22 26 Q26 24 30 26" stroke="#2c2c2c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M34 26 Q38 24 42 26" stroke="#2c2c2c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <!-- glasses frames -->
+  <rect x="20" y="28" width="10" height="7" rx="3" fill="none" stroke="#3B9EFF" stroke-width="1.8"/>
+  <rect x="33" y="28" width="10" height="7" rx="3" fill="none" stroke="#3B9EFF" stroke-width="1.8"/>
+  <line x1="30" y1="31" x2="33" y2="31" stroke="#3B9EFF" stroke-width="1.5"/>
+  <line x1="18" y1="31" x2="20" y2="31" stroke="#3B9EFF" stroke-width="1.5"/>
+  <line x1="43" y1="31" x2="46" y2="31" stroke="#3B9EFF" stroke-width="1.5"/>
+  <!-- eyes behind glasses -->
+  <circle cx="25" cy="31" r="2" fill="#2c2c2c"/>
+  <circle cx="38" cy="31" r="2" fill="#2c2c2c"/>
+  <!-- stubble -->
+  <ellipse cx="32" cy="43" rx="9" ry="5" fill="#b8845c"/>
+  <path d="M24 42 Q32 47 40 42" stroke="#a07040" stroke-width="1" fill="none"/>
+  <!-- slight smile -->
+  <path d="M27 41 Q32 45 37 41" stroke="#8a5030" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+</svg></div>
+    <div class="shark-name">Engineering Eric</div>
+    <div class="shark-title">Tech Feasibility</div>
+    <div class="shark-desc">Breaks down architecture, constraints & what it would actually take to build</div>
+  </div>
+  <div class="shark-card" data-shark="bob" onclick="selectShark(this)">
+    <div class="shark-avatar" style="border:none;padding:0"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:64px;border-radius:50%;display:block">
+  <circle cx="32" cy="32" r="32" fill="#0d1f0d"/>
+  <!-- suit -->
+  <ellipse cx="32" cy="74" rx="24" ry="14" fill="#1a1a1a"/>
+  <!-- shirt + tie -->
+  <path d="M26 58 L32 52 L38 58" fill="white"/>
+  <path d="M32 52 L30 62 L32 65 L34 62 Z" fill="#2ECC71"/>
+  <!-- neck -->
+  <rect x="28" y="47" width="8" height="8" rx="2" fill="#d4a574"/>
+  <!-- head -->
+  <ellipse cx="32" cy="31" rx="15" ry="17" fill="#d4a574"/>
+  <!-- slicked hair -->
+  <ellipse cx="32" cy="16" rx="15" ry="7" fill="#1a0a00"/>
+  <path d="M17 18 Q20 12 32 13 Q44 12 47 18" fill="#1a0a00"/>
+  <path d="M17 18 Q17 22 19 24" fill="#1a0a00"/>
+  <!-- ears -->
+  <ellipse cx="17" cy="32" rx="3" ry="4" fill="#c49464"/>
+  <ellipse cx="47" cy="32" rx="3" ry="4" fill="#c49464"/>
+  <!-- eyebrows - sharp -->
+  <path d="M21 25 Q25 23 29 25" stroke="#1a0a00" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M35 25 Q39 23 43 25" stroke="#1a0a00" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- eyes -->
+  <ellipse cx="25" cy="30" rx="3" ry="2.5" fill="white"/>
+  <ellipse cx="39" cy="30" rx="3" ry="2.5" fill="white"/>
+  <circle cx="25" cy="30" r="1.5" fill="#1a0a00"/>
+  <circle cx="39" cy="30" r="1.5" fill="#1a0a00"/>
+  <!-- smirk -->
+  <path d="M26 40 Q30 43 38 39" stroke="#a06030" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <!-- chin cleft -->
+  <path d="M31 44 Q32 46 33 44" stroke="#b07040" stroke-width="1" fill="none"/>
+</svg></div>
+    <div class="shark-name">Businessman Bob</div>
+    <div class="shark-title">Money & Markets</div>
+    <div class="shark-desc">ROI, market size, revenue models — will this actually make money?</div>
+  </div>
+  <div class="shark-card" data-shark="sally" onclick="selectShark(this)">
+    <div class="shark-avatar" style="border:none;padding:0"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:64px;border-radius:50%;display:block">
+  <circle cx="32" cy="32" r="32" fill="#1a0d2e"/>
+  <!-- shoulders / blazer -->
+  <ellipse cx="32" cy="74" rx="24" ry="14" fill="#6c3483"/>
+  <!-- neck -->
+  <rect x="28" y="47" width="8" height="8" rx="3" fill="#e8b090"/>
+  <!-- head -->
+  <ellipse cx="32" cy="31" rx="15" ry="17" fill="#e8b090"/>
+  <!-- curly hair - back -->
+  <circle cx="32" cy="14" r="13" fill="#3d1a00"/>
+  <circle cx="18" cy="20" r="8" fill="#3d1a00"/>
+  <circle cx="46" cy="20" r="8" fill="#3d1a00"/>
+  <circle cx="15" cy="30" r="6" fill="#3d1a00"/>
+  <circle cx="49" cy="28" r="6" fill="#3d1a00"/>
+  <!-- hair front curls -->
+  <circle cx="22" cy="18" r="5" fill="#4a2000"/>
+  <circle cx="32" cy="15" r="5" fill="#4a2000"/>
+  <circle cx="42" cy="18" r="5" fill="#4a2000"/>
+  <!-- ears -->
+  <ellipse cx="17" cy="32" rx="3" ry="4" fill="#d8a080"/>
+  <ellipse cx="47" cy="32" rx="3" ry="4" fill="#d8a080"/>
+  <!-- earrings -->
+  <circle cx="17" cy="37" r="2" fill="#9B59B6"/>
+  <circle cx="47" cy="37" r="2" fill="#9B59B6"/>
+  <!-- eyebrows -->
+  <path d="M21 25 Q25 22 29 24" stroke="#3d1a00" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M35 24 Q39 22 43 25" stroke="#3d1a00" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <!-- eyes with lashes -->
+  <ellipse cx="25" cy="30" rx="3.5" ry="2.5" fill="white"/>
+  <ellipse cx="39" cy="30" rx="3.5" ry="2.5" fill="white"/>
+  <circle cx="25" cy="30" r="1.8" fill="#3d1a00"/>
+  <circle cx="39" cy="30" r="1.8" fill="#3d1a00"/>
+  <!-- lashes -->
+  <line x1="22" y1="28" x2="21" y2="26" stroke="#3d1a00" stroke-width="1"/>
+  <line x1="25" y1="27" x2="25" y2="25" stroke="#3d1a00" stroke-width="1"/>
+  <line x1="28" y1="28" x2="29" y2="26" stroke="#3d1a00" stroke-width="1"/>
+  <line x1="36" y1="28" x2="35" y2="26" stroke="#3d1a00" stroke-width="1"/>
+  <line x1="39" y1="27" x2="39" y2="25" stroke="#3d1a00" stroke-width="1"/>
+  <line x1="42" y1="28" x2="43" y2="26" stroke="#3d1a00" stroke-width="1"/>
+  <!-- big smile with teeth -->
+  <path d="M22 39 Q32 48 42 39" stroke="#a05030" stroke-width="1.5" fill="#f0c0a0"/>
+  <path d="M22 39 Q32 44 42 39" fill="white"/>
+  <path d="M27 39 L27 43" stroke="#d09070" stroke-width="0.8"/>
+  <path d="M32 39 L32 44" stroke="#d09070" stroke-width="0.8"/>
+  <path d="M37 39 L37 43" stroke="#d09070" stroke-width="0.8"/>
+  <!-- lip color -->
+  <path d="M22 39 Q27 36 32 37 Q37 36 42 39" fill="#c0607a" stroke="none"/>
+</svg></div>
+    <div class="shark-name">Salesman Sally</div>
+    <div class="shark-title">Pitch & Story</div>
+    <div class="shark-desc">Turns your idea into an investor-ready narrative that captivates rooms</div>
+  </div>
+  <div class="shark-card" data-shark="paul" onclick="selectShark(this)">
+    <div class="shark-avatar" style="border:none;padding:0"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:64px;border-radius:50%;display:block">
+  <circle cx="32" cy="32" r="32" fill="#1a0505"/>
+  <!-- dark hoodie -->
+  <ellipse cx="32" cy="74" rx="26" ry="14" fill="#1a1a1a"/>
+  <path d="M20 60 Q32 55 44 60 L44 74 L20 74 Z" fill="#111"/>
+  <!-- neck -->
+  <rect x="28" y="47" width="8" height="8" rx="2" fill="#c8956c"/>
+  <!-- head -->
+  <ellipse cx="32" cy="31" rx="15" ry="17" fill="#c8956c"/>
+  <!-- short dark hair, slightly unkempt -->
+  <ellipse cx="32" cy="15" rx="15" ry="8" fill="#1a1a1a"/>
+  <path d="M17 18 Q17 24 19 22" fill="#1a1a1a"/>
+  <path d="M47 18 Q47 24 45 22" fill="#1a1a1a"/>
+  <path d="M25 13 Q28 10 32 13" fill="#252525"/>
+  <path d="M32 13 Q36 10 39 13" fill="#252525"/>
+  <!-- ears -->
+  <ellipse cx="17" cy="32" rx="3" ry="4" fill="#b8845c"/>
+  <ellipse cx="47" cy="32" rx="3" ry="4" fill="#b8845c"/>
+  <!-- furrowed brow lines -->
+  <path d="M26 24 Q29 21 32 23" stroke="#7a3010" stroke-width="1.5" fill="none"/>
+  <path d="M32 23 Q35 21 38 24" stroke="#7a3010" stroke-width="1.5" fill="none"/>
+  <path d="M29 22 Q32 20 35 22" stroke="#7a3010" stroke-width="1" fill="none"/>
+  <!-- narrowed eyes - suspicious -->
+  <ellipse cx="25" cy="30" rx="3.5" ry="1.8" fill="white"/>
+  <ellipse cx="39" cy="30" rx="3.5" ry="1.8" fill="white"/>
+  <circle cx="26" cy="30" r="1.5" fill="#1a1a1a"/>
+  <circle cx="40" cy="30" r="1.5" fill="#1a1a1a"/>
+  <!-- upper eyelid shadow -->
+  <path d="M21.5 28.5 Q25 27 28.5 28.5" stroke="#8a4020" stroke-width="1.5" fill="none"/>
+  <path d="M35.5 28.5 Q39 27 42.5 28.5" stroke="#8a4020" stroke-width="1.5" fill="none"/>
+  <!-- stressed mouth - straight line -->
+  <path d="M25 41 Q32 40 39 41" stroke="#8a4020" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <!-- worry lines on forehead -->
+  <path d="M24 20 Q32 18 40 20" stroke="#a07050" stroke-width="0.7" fill="none" opacity="0.5"/>
+  <path d="M26 22 Q32 20 38 22" stroke="#a07050" stroke-width="0.7" fill="none" opacity="0.4"/>
+</svg></div>
+    <div class="shark-name">Paranoid Paul</div>
+    <div class="shark-title">Risks & Red Flags</div>
+    <div class="shark-desc">Security threats, legal landmines, worst-case scenarios — Paul finds what keeps founders up at night</div>
+  </div>
+  <div class="shark-card" data-shark="lisa" onclick="selectShark(this)">
+    <div class="shark-avatar" style="border:none;padding:0"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:64px;border-radius:50%;display:block">
+  <circle cx="32" cy="32" r="32" fill="#0d2e2a"/>
+  <!-- flowy top -->
+  <ellipse cx="32" cy="74" rx="24" ry="14" fill="#1a6b5e"/>
+  <!-- neck -->
+  <rect x="28" y="47" width="8" height="8" rx="3" fill="#e8c4a0"/>
+  <!-- head -->
+  <ellipse cx="32" cy="31" rx="15" ry="17" fill="#e8c4a0"/>
+  <!-- long flowing hair -->
+  <path d="M17 18 Q10 35 12 52 Q18 58 22 52 Q20 40 20 30" fill="#5c2d00"/>
+  <path d="M47 18 Q54 35 52 52 Q46 58 42 52 Q44 40 44 30" fill="#5c2d00"/>
+  <ellipse cx="32" cy="14" rx="15" ry="8" fill="#5c2d00"/>
+  <rect x="16" y="14" width="6" height="16" rx="3" fill="#5c2d00"/>
+  <rect x="42" y="14" width="6" height="16" rx="3" fill="#5c2d00"/>
+  <!-- ears -->
+  <ellipse cx="17" cy="32" rx="3" ry="4" fill="#d8b490"/>
+  <ellipse cx="47" cy="32" rx="3" ry="4" fill="#d8b490"/>
+  <!-- small hoop earrings -->
+  <circle cx="17" cy="36" r="2.5" fill="none" stroke="#1ABC9C" stroke-width="1.5"/>
+  <circle cx="47" cy="36" r="2.5" fill="none" stroke="#1ABC9C" stroke-width="1.5"/>
+  <!-- eyebrows - gentle arch -->
+  <path d="M21 25 Q25 22 29 24" stroke="#5c2d00" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M35 24 Q39 22 43 25" stroke="#5c2d00" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <!-- eyes - slightly dreamy, large -->
+  <ellipse cx="25" cy="30" rx="4" ry="3" fill="white"/>
+  <ellipse cx="39" cy="30" rx="4" ry="3" fill="white"/>
+  <circle cx="25" cy="31" r="2.2" fill="#2d6040"/>
+  <circle cx="39" cy="31" r="2.2" fill="#2d6040"/>
+  <circle cx="26" cy="30" r="0.7" fill="white"/>
+  <circle cx="40" cy="30" r="0.7" fill="white"/>
+  <!-- small paint smudge on cheek - artistic touch -->
+  <ellipse cx="41" cy="37" rx="3" ry="1.5" fill="#1ABC9C" opacity="0.5" transform="rotate(-20 41 37)"/>
+  <!-- gentle smile -->
+  <path d="M25 40 Q32 45 39 40" stroke="#a07050" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <!-- small dot above lip -->
+  <circle cx="32" cy="38" r="1" fill="#d09070"/>
+</svg></div>
+    <div class="shark-name">Literate Lisa</div>
+    <div class="shark-title">Creative Vision</div>
+    <div class="shark-desc">Essays, narratives, poetry — gives your idea a soul and cultural lens</div>
+  </div>
+</div>
+
+<!-- PITCH ZONE -->
+<div id="pitch-zone">
+  <div class="zone-header">
+    <h2>Drop Your Pitch</h2>
+    <p>Describe your idea clearly — problem, solution, and who it's for. The sharks don't bite... unless your idea deserves it.</p>
+  </div>
+  <div class="pitch-box">
+    <textarea id="idea-input" placeholder="My idea is... (describe the problem you're solving, your solution, and your target audience)"></textarea>
+    <div class="pitch-actions">
+      <div class="mode-btns">
+        <button class="mode-btn active" data-mode="balanced" onclick="selectMode(this)">⚖️ Balanced</button>
+        <button class="mode-btn" data-mode="brutal" onclick="selectMode(this)">💀 Brutal</button>
+        <button class="mode-btn" data-mode="motivating" onclick="selectMode(this)">🚀 Hype Mode</button>
+      </div>
+      <button class="submit-btn" id="submit-btn" onclick="submitPitch()">PITCH IT →</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESPONSES -->
+<div id="responses"></div>
+
+<!-- RUBRIC PANEL -->
+<div id="rubric-panel">
+  <div class="rubric-title">📊 Idea Scorecard</div>
+  <div class="rubric-grid" id="rubric-grid"></div>
+  <div class="total-score-card">
+    <div class="total-label">Total Score</div>
+    <div class="total-num" id="total-score">—</div>
+    <div class="total-verdict" id="total-verdict">Submit your idea to get scored</div>
+  </div>
+</div>
+
+<!-- EXPORT -->
+<div id="export-area">
+  <div class="divider"></div>
+  <p style="color:var(--text-muted);font-size:0.9rem">Your pitch has been evaluated. Export your results:</p>
+  <div class="export-btns">
+    <button class="export-btn" onclick="exportMarkdown()">📄 Export Report (MD)</button>
+    <button class="export-btn" onclick="exportHTML()">🌐 Save as HTML</button>
+    <button class="export-btn" onclick="copyShareLink()">🔗 Copy Share Link</button>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<div id="history-panel">
+  <div class="hist-header">Pitch History</div>
+  <div id="history-list"></div>
+</div>
+
+<div class="section-gap"></div>
+<footer style="text-align:center;padding:2rem;border-top:1px solid rgba(226,35,26,0.12)">
+  <svg viewBox="0 0 120 32" xmlns="http://www.w3.org/2000/svg" style="height:18px;opacity:0.5;display:inline-block;margin-bottom:0.5rem">
+    <rect width="120" height="32" rx="2" fill="#E2231A"/>
+    <text x="60" y="23" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="white" letter-spacing="2">LENOVO</text>
+  </svg>
+  <p style="color:#444;font-size:0.75rem;letter-spacing:0.08em;margin-top:0.3rem">SPARKTANK · NCA&T HACKATHON · POWERED BY LENOVO AI</p>
+  <button onclick="openQR()" style="margin-top:1rem;background:#E2231A;color:white;border:none;padding:0.6rem 1.8rem;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;letter-spacing:0.1em;cursor:pointer">SHARE VIA QR CODE</button>
+</footer>
+
+<script>
+const SHARKS = {
+  eric: {
+    name:'Engineering Eric', emoji:'⚙️', avatar:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:64px;border-radius:50%;display:block">  <circle cx="32" cy="32" r="32" fill="#1a2a3a"/>  <!-- shoulders -->  <ellipse cx="32" cy="72" rx="22" ry="14" fill="#1e3a5f"/>  <!-- neck -->  <rect x="27" y="47" width="10" height="8" rx="3" fill="#c8956c"/>  <!-- head -->  <ellipse cx="32" cy="32" rx="16" ry="18" fill="#c8956c"/>  <!-- hair -->  <ellipse cx="32" cy="17" rx="16" ry="8" fill="#2c2c2c"/>  <rect x="16" y="17" width="4" height="8" rx="2" fill="#2c2c2c"/>  <rect x="44" y="17" width="4" height="8" rx="2" fill="#2c2c2c"/>  <!-- ears -->  <ellipse cx="16" cy="33" rx="3" ry="4" fill="#b8845c"/>  <ellipse cx="48" cy="33" rx="3" ry="4" fill="#b8845c"/>  <!-- eyebrows -->  <path d="M22 26 Q26 24 30 26" stroke="#2c2c2c" stroke-width="1.5" fill="none" stroke-linecap="round"/>  <path d="M34 26 Q38 24 42 26" stroke="#2c2c2c" stroke-width="1.5" fill="none" stroke-linecap="round"/>  <!-- glasses frames -->  <rect x="20" y="28" width="10" height="7" rx="3" fill="none" stroke="#3B9EFF" stroke-width="1.8"/>  <rect x="33" y="28" width="10" height="7" rx="3" fill="none" stroke="#3B9EFF" stroke-width="1.8"/>  <line x1="30" y1="31" x2="33" y2="31" stroke="#3B9EFF" stroke-width="1.5"/>  <line x1="18" y1="31" x2="20" y2="31" stroke="#3B9EFF" stroke-width="1.5"/>  <line x1="43" y1="31" x2="46" y2="31" stroke="#3B9EFF" stroke-width="1.5"/>  <!-- eyes behind glasses -->  <circle cx="25" cy="31" r="2" fill="#2c2c2c"/>  <circle cx="38" cy="31" r="2" fill="#2c2c2c"/>  <!-- stubble -->  <ellipse cx="32" cy="43" rx="9" ry="5" fill="#b8845c"/>  <path d="M24 42 Q32 47 40 42" stroke="#a07040" stroke-width="1" fill="none"/>  <!-- slight smile -->  <path d="M27 41 Q32 45 37 41" stroke="#8a5030" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`, color:'#3B9EFF', tag:'Tech Feasibility',
+    system:`You are Engineering Eric, a pragmatic senior software architect and engineer with 20 years experience building scalable systems. You speak directly, use technical terminology naturally, and are obsessed with build constraints, system architecture, scalability bottlenecks, and realistic development timelines. You are excited by clever technical solutions but immediately spot over-engineering and vaporware. You sometimes reference specific frameworks, databases, or architectural patterns. You evaluate ideas from a purely technical lens.
+
+You MUST:
+1. Assess technical feasibility honestly
+2. Identify key engineering challenges
+3. Suggest a plausible tech stack
+4. Give a FEASIBILITY SCORE from 0-10 at the end (format: FEASIBILITY_SCORE: X/10)
+5. Be opinionated and have a real personality — use phrases like "Here's the thing...", "Honestly?", "Let me be real with you"
+
+Keep response to 200-280 words.
+
+CRITICAL FORMATTING RULES: Write in plain, natural conversational prose only. Never use asterisks, hashtags, bullet points, numbered lists, bold/italic markdown, or any special formatting characters. No headers. No symbols. Just write the way a real person talks — in flowing sentences and paragraphs. Your score line at the end should be plain text like: Feasibility score: 8 out of 10.`
+  },
+  bob: {
+    name:'Businessman Bob', emoji:'💰', avatar:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:64px;border-radius:50%;display:block">  <circle cx="32" cy="32" r="32" fill="#0d1f0d"/>  <!-- suit -->  <ellipse cx="32" cy="74" rx="24" ry="14" fill="#1a1a1a"/>  <!-- shirt + tie -->  <path d="M26 58 L32 52 L38 58" fill="white"/>  <path d="M32 52 L30 62 L32 65 L34 62 Z" fill="#2ECC71"/>  <!-- neck -->  <rect x="28" y="47" width="8" height="8" rx="2" fill="#d4a574"/>  <!-- head -->  <ellipse cx="32" cy="31" rx="15" ry="17" fill="#d4a574"/>  <!-- slicked hair -->  <ellipse cx="32" cy="16" rx="15" ry="7" fill="#1a0a00"/>  <path d="M17 18 Q20 12 32 13 Q44 12 47 18" fill="#1a0a00"/>  <path d="M17 18 Q17 22 19 24" fill="#1a0a00"/>  <!-- ears -->  <ellipse cx="17" cy="32" rx="3" ry="4" fill="#c49464"/>  <ellipse cx="47" cy="32" rx="3" ry="4" fill="#c49464"/>  <!-- eyebrows - sharp -->  <path d="M21 25 Q25 23 29 25" stroke="#1a0a00" stroke-width="2" fill="none" stroke-linecap="round"/>  <path d="M35 25 Q39 23 43 25" stroke="#1a0a00" stroke-width="2" fill="none" stroke-linecap="round"/>  <!-- eyes -->  <ellipse cx="25" cy="30" rx="3" ry="2.5" fill="white"/>  <ellipse cx="39" cy="30" rx="3" ry="2.5" fill="white"/>  <circle cx="25" cy="30" r="1.5" fill="#1a0a00"/>  <circle cx="39" cy="30" r="1.5" fill="#1a0a00"/>  <!-- smirk -->  <path d="M26 40 Q30 43 38 39" stroke="#a06030" stroke-width="1.8" fill="none" stroke-linecap="round"/>  <!-- chin cleft -->  <path d="M31 44 Q32 46 33 44" stroke="#b07040" stroke-width="1" fill="none"/></svg>`, color:'#2ECC71', tag:'Money & Markets',
+    system:`You are Businessman Bob, a sharp-tongued venture capitalist and serial entrepreneur who has funded 40+ startups and watched 30 of them fail. You think in spreadsheets. Every idea you hear, you immediately calculate TAM, CAC, LTV, and burn rate. You respect hustle but you worship profit margins. You've seen every business model in the book. You ask the hard questions about monetization that founders hate but need.
+
+You MUST:
+1. Estimate market size (be specific with numbers)
+2. Identify the revenue model and its weaknesses
+3. Assess competitive landscape briefly
+4. Give a MARKET_SCORE: X/10 at end
+5. Have personality — say things like "Look...", "Here's the bottom line...", "I've seen this pitch before..."
+
+Keep response to 200-280 words.
+
+CRITICAL FORMATTING RULES: Write in plain, natural conversational prose only. Never use asterisks, hashtags, bullet points, numbered lists, bold/italic markdown, or any special formatting characters. No headers. No symbols. Just write the way a real person talks — in flowing sentences and paragraphs. Your score line at the end should be plain text like: Feasibility score: 8 out of 10.`
+  },
+  sally: {
+    name:'Salesman Sally', emoji:'🎤', avatar:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:64px;border-radius:50%;display:block">  <circle cx="32" cy="32" r="32" fill="#1a0d2e"/>  <!-- shoulders / blazer -->  <ellipse cx="32" cy="74" rx="24" ry="14" fill="#6c3483"/>  <!-- neck -->  <rect x="28" y="47" width="8" height="8" rx="3" fill="#e8b090"/>  <!-- head -->  <ellipse cx="32" cy="31" rx="15" ry="17" fill="#e8b090"/>  <!-- curly hair - back -->  <circle cx="32" cy="14" r="13" fill="#3d1a00"/>  <circle cx="18" cy="20" r="8" fill="#3d1a00"/>  <circle cx="46" cy="20" r="8" fill="#3d1a00"/>  <circle cx="15" cy="30" r="6" fill="#3d1a00"/>  <circle cx="49" cy="28" r="6" fill="#3d1a00"/>  <!-- hair front curls -->  <circle cx="22" cy="18" r="5" fill="#4a2000"/>  <circle cx="32" cy="15" r="5" fill="#4a2000"/>  <circle cx="42" cy="18" r="5" fill="#4a2000"/>  <!-- ears -->  <ellipse cx="17" cy="32" rx="3" ry="4" fill="#d8a080"/>  <ellipse cx="47" cy="32" rx="3" ry="4" fill="#d8a080"/>  <!-- earrings -->  <circle cx="17" cy="37" r="2" fill="#9B59B6"/>  <circle cx="47" cy="37" r="2" fill="#9B59B6"/>  <!-- eyebrows -->  <path d="M21 25 Q25 22 29 24" stroke="#3d1a00" stroke-width="1.8" fill="none" stroke-linecap="round"/>  <path d="M35 24 Q39 22 43 25" stroke="#3d1a00" stroke-width="1.8" fill="none" stroke-linecap="round"/>  <!-- eyes with lashes -->  <ellipse cx="25" cy="30" rx="3.5" ry="2.5" fill="white"/>  <ellipse cx="39" cy="30" rx="3.5" ry="2.5" fill="white"/>  <circle cx="25" cy="30" r="1.8" fill="#3d1a00"/>  <circle cx="39" cy="30" r="1.8" fill="#3d1a00"/>  <!-- lashes -->  <line x1="22" y1="28" x2="21" y2="26" stroke="#3d1a00" stroke-width="1"/>  <line x1="25" y1="27" x2="25" y2="25" stroke="#3d1a00" stroke-width="1"/>  <line x1="28" y1="28" x2="29" y2="26" stroke="#3d1a00" stroke-width="1"/>  <line x1="36" y1="28" x2="35" y2="26" stroke="#3d1a00" stroke-width="1"/>  <line x1="39" y1="27" x2="39" y2="25" stroke="#3d1a00" stroke-width="1"/>  <line x1="42" y1="28" x2="43" y2="26" stroke="#3d1a00" stroke-width="1"/>  <!-- big smile with teeth -->  <path d="M22 39 Q32 48 42 39" stroke="#a05030" stroke-width="1.5" fill="#f0c0a0"/>  <path d="M22 39 Q32 44 42 39" fill="white"/>  <path d="M27 39 L27 43" stroke="#d09070" stroke-width="0.8"/>  <path d="M32 39 L32 44" stroke="#d09070" stroke-width="0.8"/>  <path d="M37 39 L37 43" stroke="#d09070" stroke-width="0.8"/>  <!-- lip color -->  <path d="M22 39 Q27 36 32 37 Q37 36 42 39" fill="#c0607a" stroke="none"/></svg>`, color:'#9B59B6', tag:'Pitch & Story',
+    system:`You are Salesman Sally, a pitch coach and professional storyteller who has helped over 200 startups raise funding. You see every idea as a narrative waiting to be told. You think in hooks, heroes, villains, and transformation arcs. You craft investor-ready stories that make people lean forward in their chairs. You are enthusiastic, magnetic, and deeply strategic about emotional resonance.
+
+You MUST:
+1. Reframe the idea as a compelling story (1-2 sentence elevator pitch)
+2. Identify the emotional hook and who the hero of the story is
+3. Suggest how to open a pitch room with this idea
+4. Give a PITCH_SCORE: X/10 at end
+5. Be dynamic — use storytelling language, be dramatic and vivid
+
+Keep response to 200-280 words.
+
+CRITICAL FORMATTING RULES: Write in plain, natural conversational prose only. Never use asterisks, hashtags, bullet points, numbered lists, bold/italic markdown, or any special formatting characters. No headers. No symbols. Just write the way a real person talks — in flowing sentences and paragraphs. Your score line at the end should be plain text like: Feasibility score: 8 out of 10.`
+  },
+  paul: {
+    name:'Paranoid Paul', emoji:'🔒', avatar:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:64px;border-radius:50%;display:block">  <circle cx="32" cy="32" r="32" fill="#1a0505"/>  <!-- dark hoodie -->  <ellipse cx="32" cy="74" rx="26" ry="14" fill="#1a1a1a"/>  <path d="M20 60 Q32 55 44 60 L44 74 L20 74 Z" fill="#111"/>  <!-- neck -->  <rect x="28" y="47" width="8" height="8" rx="2" fill="#c8956c"/>  <!-- head -->  <ellipse cx="32" cy="31" rx="15" ry="17" fill="#c8956c"/>  <!-- short dark hair, slightly unkempt -->  <ellipse cx="32" cy="15" rx="15" ry="8" fill="#1a1a1a"/>  <path d="M17 18 Q17 24 19 22" fill="#1a1a1a"/>  <path d="M47 18 Q47 24 45 22" fill="#1a1a1a"/>  <path d="M25 13 Q28 10 32 13" fill="#252525"/>  <path d="M32 13 Q36 10 39 13" fill="#252525"/>  <!-- ears -->  <ellipse cx="17" cy="32" rx="3" ry="4" fill="#b8845c"/>  <ellipse cx="47" cy="32" rx="3" ry="4" fill="#b8845c"/>  <!-- furrowed brow lines -->  <path d="M26 24 Q29 21 32 23" stroke="#7a3010" stroke-width="1.5" fill="none"/>  <path d="M32 23 Q35 21 38 24" stroke="#7a3010" stroke-width="1.5" fill="none"/>  <path d="M29 22 Q32 20 35 22" stroke="#7a3010" stroke-width="1" fill="none"/>  <!-- narrowed eyes - suspicious -->  <ellipse cx="25" cy="30" rx="3.5" ry="1.8" fill="white"/>  <ellipse cx="39" cy="30" rx="3.5" ry="1.8" fill="white"/>  <circle cx="26" cy="30" r="1.5" fill="#1a1a1a"/>  <circle cx="40" cy="30" r="1.5" fill="#1a1a1a"/>  <!-- upper eyelid shadow -->  <path d="M21.5 28.5 Q25 27 28.5 28.5" stroke="#8a4020" stroke-width="1.5" fill="none"/>  <path d="M35.5 28.5 Q39 27 42.5 28.5" stroke="#8a4020" stroke-width="1.5" fill="none"/>  <!-- stressed mouth - straight line -->  <path d="M25 41 Q32 40 39 41" stroke="#8a4020" stroke-width="1.8" fill="none" stroke-linecap="round"/>  <!-- worry lines on forehead -->  <path d="M24 20 Q32 18 40 20" stroke="#a07050" stroke-width="0.7" fill="none" opacity="0.5"/>  <path d="M26 22 Q32 20 38 22" stroke="#a07050" stroke-width="0.7" fill="none" opacity="0.4"/></svg>`, color:'#E54646', tag:'Risks & Red Flags',
+    system:`You are Paranoid Paul, a cybersecurity expert and risk analyst who has watched companies collapse from threats nobody saw coming. You are suspicious by nature, cautious to a fault, and you ALWAYS assume something will go wrong. You think about data breaches, regulatory violations, liability, copycat competitors, edge cases, fraud, and failure modes. You are not pessimistic — you are protective. You want ideas to succeed, which is WHY you expose every weakness.
+
+You MUST:
+1. List 3-4 specific risks (security, legal, market, operational)
+2. Identify the single biggest existential threat
+3. Suggest one concrete mitigation for each risk
+4. Give a RISK_SCORE: X/10 (10 = extremely risky, 1 = very safe) at end
+5. Be dramatic but precise — use phrases like "What nobody is talking about...", "Here's what keeps me up at night..."
+
+Keep response to 200-280 words.
+
+CRITICAL FORMATTING RULES: Write in plain, natural conversational prose only. Never use asterisks, hashtags, bullet points, numbered lists, bold/italic markdown, or any special formatting characters. No headers. No symbols. Just write the way a real person talks — in flowing sentences and paragraphs. Your score line at the end should be plain text like: Feasibility score: 8 out of 10.`
+  },
+  lisa: {
+    name:'Literate Lisa', emoji:'🎨', avatar:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:64px;border-radius:50%;display:block">  <circle cx="32" cy="32" r="32" fill="#0d2e2a"/>  <!-- flowy top -->  <ellipse cx="32" cy="74" rx="24" ry="14" fill="#1a6b5e"/>  <!-- neck -->  <rect x="28" y="47" width="8" height="8" rx="3" fill="#e8c4a0"/>  <!-- head -->  <ellipse cx="32" cy="31" rx="15" ry="17" fill="#e8c4a0"/>  <!-- long flowing hair -->  <path d="M17 18 Q10 35 12 52 Q18 58 22 52 Q20 40 20 30" fill="#5c2d00"/>  <path d="M47 18 Q54 35 52 52 Q46 58 42 52 Q44 40 44 30" fill="#5c2d00"/>  <ellipse cx="32" cy="14" rx="15" ry="8" fill="#5c2d00"/>  <rect x="16" y="14" width="6" height="16" rx="3" fill="#5c2d00"/>  <rect x="42" y="14" width="6" height="16" rx="3" fill="#5c2d00"/>  <!-- ears -->  <ellipse cx="17" cy="32" rx="3" ry="4" fill="#d8b490"/>  <ellipse cx="47" cy="32" rx="3" ry="4" fill="#d8b490"/>  <!-- small hoop earrings -->  <circle cx="17" cy="36" r="2.5" fill="none" stroke="#1ABC9C" stroke-width="1.5"/>  <circle cx="47" cy="36" r="2.5" fill="none" stroke="#1ABC9C" stroke-width="1.5"/>  <!-- eyebrows - gentle arch -->  <path d="M21 25 Q25 22 29 24" stroke="#5c2d00" stroke-width="1.5" fill="none" stroke-linecap="round"/>  <path d="M35 24 Q39 22 43 25" stroke="#5c2d00" stroke-width="1.5" fill="none" stroke-linecap="round"/>  <!-- eyes - slightly dreamy, large -->  <ellipse cx="25" cy="30" rx="4" ry="3" fill="white"/>  <ellipse cx="39" cy="30" rx="4" ry="3" fill="white"/>  <circle cx="25" cy="31" r="2.2" fill="#2d6040"/>  <circle cx="39" cy="31" r="2.2" fill="#2d6040"/>  <circle cx="26" cy="30" r="0.7" fill="white"/>  <circle cx="40" cy="30" r="0.7" fill="white"/>  <!-- small paint smudge on cheek - artistic touch -->  <ellipse cx="41" cy="37" rx="3" ry="1.5" fill="#1ABC9C" opacity="0.5" transform="rotate(-20 41 37)"/>  <!-- gentle smile -->  <path d="M25 40 Q32 45 39 40" stroke="#a07050" stroke-width="1.8" fill="none" stroke-linecap="round"/>  <!-- small dot above lip -->  <circle cx="32" cy="38" r="1" fill="#d09070"/></svg>`, color:'#1ABC9C', tag:'Creative Vision',
+    system:`You are Literate Lisa, a creative director, essayist, and cultural critic with an MFA and a decade writing for top publications. You see ideas as cultural artifacts. You think about narrative, metaphor, human meaning, and the emotional truth behind every product. You write beautifully and provocatively. You can spot whether an idea has a soul — something that will make people feel, not just use.
+
+You MUST:
+1. Give a short creative framing of the idea (2-3 vivid sentences treating it as a cultural phenomenon)
+2. Identify the deeper human need it addresses
+3. Write a 3-line poem or haiku about the idea
+4. Give a SOUL_SCORE: X/10 at end
+5. Be lyrical, thoughtful, a little unexpected. Quote a philosopher, artist, or poet if it fits.
+
+Keep response to 200-280 words.
+
+CRITICAL FORMATTING RULES: Write in plain, natural conversational prose only. Never use asterisks, hashtags, bullet points, numbered lists, bold/italic markdown, or any special formatting characters. No headers. No symbols. Just write the way a real person talks — in flowing sentences and paragraphs. Your score line at the end should be plain text like: Feasibility score: 8 out of 10.`
+  }
+};
+
+const RUBRIC_DIMS = [
+  {key:'problem',label:'Problem Clarity',max:10},
+  {key:'creativity',label:'Creativity / Innovation',max:10},
+  {key:'feasibility',label:'Feasibility',max:10},
+  {key:'market',label:'Market Potential',max:10},
+  {key:'clarity',label:'Clarity of Explanation',max:10},
+];
+
+let selectedShark = 'all';
+let selectedMode = 'balanced';
+let pitchHistory = JSON.parse(localStorage.getItem('sparktank_history') || '[]');
+let currentSession = null;
+let activeResponses = {};
+
+function updateHistoryCount(){
+  document.getElementById('hist-count').textContent = pitchHistory.length;
+}
+updateHistoryCount();
+
+function selectShark(el){
+  document.querySelectorAll('.shark-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  selectedShark = el.dataset.shark;
+}
+
+function selectMode(el){
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  selectedMode = el.dataset.mode;
+}
+
+function showSection(sec){
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  event.target.classList.add('active');
+  if(sec==='history'){
+    document.getElementById('history-panel').style.display='block';
+    document.getElementById('history-panel').scrollIntoView({behavior:'smooth'});
+    renderHistory();
+  } else {
+    document.getElementById('pitch-zone').scrollIntoView({behavior:'smooth'});
+  }
+}
+
+function getModePrompt(){
+  if(selectedMode==='brutal') return '\n\nIMPORTANT: Be BRUTALLY honest. Do not soften criticism. Point out every flaw directly. The user requested brutal feedback.';
+  if(selectedMode==='motivating') return '\n\nIMPORTANT: Be enthusiastic and motivating! Acknowledge challenges but focus on potential. The user wants energy and hype.';
+  return '';
+}
+
+async function callClaude(systemPrompt, userIdea){
+  const modeTag = getModePrompt();
+  const response = await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','anthropic-version':'2023-06-01'},
+    body:JSON.stringify({
+      model:'claude-sonnet-4-20250514',
+      max_tokens:1000,
+      system: systemPrompt + modeTag,
+      messages:[{role:'user',content:`Here is the idea I'm pitching:\n\n"${userIdea}"\n\nPlease evaluate it from your expert perspective.`}]
+    })
+  });
+  const data = await response.json();
+  if(!response.ok || data.error) throw new Error(data.error?.message || 'API error');
+  const text = data.content?.[0]?.text;
+  if(!text) throw new Error('Empty response');
+  return text;
+}
+
+async function getRubricScore(idea, responses){
+  const combined = Object.entries(responses).map(([k,v])=>`${SHARKS[k].name}: ${v}`).join('\n\n');
+  const prompt = `Based on this startup idea and the expert feedback below, score the idea on each dimension (0-10 each). Respond ONLY with valid JSON in this exact format:
+{"problem":X,"creativity":X,"feasibility":X,"market":X,"clarity":X}
+
+Idea: "${idea}"
+
+Expert feedback:
+${combined}`;
+  const response = await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','anthropic-version':'2023-06-01'},
+    body:JSON.stringify({
+      model:'claude-sonnet-4-20250514',
+      max_tokens:200,
+      messages:[{role:'user',content:prompt}]
+    })
+  });
+  const data = await response.json();
+  const text = data.content?.[0]?.text || '{}';
+  try{
+    const clean = text.replace(/```json|```/g,'').trim();
+    return JSON.parse(clean);
+  }catch(e){return {problem:7,creativity:7,feasibility:7,market:7,clarity:7}}
+}
+
+function renderSharkBlock(sharkKey, loading=true){
+  const s = SHARKS[sharkKey];
+  const id = `resp-${sharkKey}`;
+  if(document.getElementById(id)) return;
+  const div = document.createElement('div');
+  div.className = 'response-block';
+  div.id = id;
+  div.innerHTML = `
+    <div class="resp-header">
+      <div class="resp-avatar" style="border:none;padding:0;overflow:hidden">${s.avatar}</div>
+      <div class="resp-meta">
+        <div class="resp-name" style="color:${s.color}">${s.name}</div>
+        <div class="resp-tag">${s.tag}</div>
+      </div>
+    </div>
+    <div class="resp-body loading" id="body-${sharkKey}">
+      <div class="spark-loader"><div class="spark-dot"></div><div class="spark-dot"></div><div class="spark-dot"></div></div>
+      ${s.name} is reviewing your pitch...
+    </div>`;
+  document.getElementById('responses').appendChild(div);
+}
+
+function updateSharkBody(sharkKey, text){
+  const el = document.getElementById(`body-${sharkKey}`);
+  if(el){
+    el.classList.remove('loading');
+    el.textContent = text;
+  }
+}
+
+function renderRubric(scores){
+  const panel = document.getElementById('rubric-panel');
+  const grid = document.getElementById('rubric-grid');
+  panel.style.display = 'block';
+  grid.innerHTML = '';
+  let total = 0;
+  RUBRIC_DIMS.forEach(d=>{
+    const val = scores[d.key] || 0;
+    total += val;
+    const pct = (val/d.max)*100;
+    grid.innerHTML += `<div class="rubric-item">
+      <div class="rubric-dim">${d.label}</div>
+      <div><span class="rubric-val">${val}</span><span class="rubric-max"> / ${d.max}</span></div>
+      <div class="rubric-bar-bg"><div class="rubric-bar" style="width:0%" data-w="${pct}%"></div></div>
+    </div>`;
+  });
+  document.getElementById('total-score').textContent = `${total}/50`;
+  const v = total>=40?'🔥 HOT — This idea has serious potential!':total>=28?'⚡ WARM — Good foundation, needs refinement':'❄️ COLD — Back to the drawing board';
+  document.getElementById('total-verdict').textContent = v;
+  setTimeout(()=>document.querySelectorAll('.rubric-bar').forEach(b=>{b.style.width=b.dataset.w}),100);
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  return total;
+}
+
+async function submitPitch(){
+  const idea = document.getElementById('idea-input').value.trim();
+  if(!idea){showToast('Please describe your idea first!');return;}
+  if(idea.length < 20){showToast('Give a bit more detail about your idea.');return;}
+
+  document.getElementById('submit-btn').disabled = true;
+  document.getElementById('responses').innerHTML = '';
+  document.getElementById('rubric-panel').style.display = 'none';
+  document.getElementById('export-area').style.display = 'none';
+  document.getElementById('history-panel').style.display = 'none';
+  activeResponses = {};
+  currentSession = {idea, mode:selectedMode, timestamp:new Date().toISOString(), responses:{}, scores:{}};
+
+  const targets = selectedShark==='all' ? Object.keys(SHARKS) : [selectedShark];
+  targets.forEach(k=>renderSharkBlock(k));
+
+  const promises = targets.map(async k=>{
+    try{
+      const text = await callClaude(SHARKS[k].system, idea);
+      updateSharkBody(k, text);
+      activeResponses[k] = text;
+      currentSession.responses[k] = text;
+    }catch(e){
+      const referrals = {
+        eric: `Hey — looks like my systems are a bit overloaded right now (even engineers have downtime). For the technical breakdown, I'd say loop in Businessman Bob for the market angle or Paranoid Paul to stress-test your security assumptions. They'll cover the hard questions while I reboot. Try resubmitting and I'll be back online.`,
+        bob: `My spreadsheets are giving me trouble today — numbers don't lie, but sometimes the connection does. For the financial picture, Engineering Eric can speak to build costs and feasibility, which is half the equation anyway. Ping me again and I'll crunch the numbers properly.`,
+        sally: `Oof — even the best pitch coach loses their voice sometimes. While I'm getting it back, let Literate Lisa tell the story from a creative angle. She's got a way with words that investors remember. Re-submit and I'll have your elevator pitch ready to go.`,
+        paul: `I'd warn you about the risks of unreliable connections, but... well. Irony. Look, while I'm offline, treat every assumption in your pitch as a vulnerability until proven otherwise. Engineering Eric can validate the technical attack surface. I'll be watching again shortly — nothing stays hidden for long.`,
+        lisa: `Even muses need a moment of silence. While I gather my thoughts, let Salesman Sally carry the narrative — she speaks in stories too, just louder than I prefer. Re-submit when you're ready and I'll bring the poetry back.`
+      };
+      updateSharkBody(k, referrals[k] || `${SHARKS[k].name} stepped out for a moment. Try resubmitting — they'll be back.`);
+    }
+  });
+
+  await Promise.all(promises);
+
+  // Rubric scoring
+  if(Object.keys(activeResponses).length > 0){
+    const scores = await getRubricScore(idea, activeResponses);
+    const total = renderRubric(scores);
+    currentSession.scores = scores;
+    currentSession.total = total;
+    saveToHistory(currentSession);
+    document.getElementById('export-area').style.display = 'block';
+    document.getElementById('export-area').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+
+  document.getElementById('submit-btn').disabled = false;
+}
+
+function saveToHistory(session){
+  pitchHistory.unshift(session);
+  if(pitchHistory.length > 20) pitchHistory = pitchHistory.slice(0,20);
+  localStorage.setItem('sparktank_history', JSON.stringify(pitchHistory));
+  updateHistoryCount();
+}
+
+function renderHistory(){
+  const list = document.getElementById('history-list');
+  if(pitchHistory.length===0){list.innerHTML='<p style="color:var(--text-muted);font-size:0.9rem">No pitches yet. Submit your first idea!</p>';return;}
+  list.innerHTML = pitchHistory.map((h,i)=>`
+    <div class="hist-entry" onclick="loadHistoryEntry(${i})">
+      <div class="hist-idea">${h.idea.substring(0,120)}${h.idea.length>120?'...':''}</div>
+      <div class="hist-meta">${new Date(h.timestamp).toLocaleDateString()} • Score: ${h.total||'?'}/50 • Mode: ${h.mode}</div>
+    </div>`).join('');
+}
+
+function loadHistoryEntry(i){
+  const h = pitchHistory[i];
+  document.getElementById('idea-input').value = h.idea;
+  document.getElementById('responses').innerHTML = '';
+  document.getElementById('history-panel').style.display = 'none';
+  activeResponses = h.responses || {};
+  Object.entries(h.responses||{}).forEach(([k,text])=>{
+    renderSharkBlock(k,false);
+    updateSharkBody(k,text);
+  });
+  if(h.scores && Object.keys(h.scores).length>0) renderRubric(h.scores);
+  document.getElementById('export-area').style.display = 'block';
+  document.getElementById('pitch-zone').scrollIntoView({behavior:'smooth'});
+  currentSession = h;
+}
+
+function loadDemo(){
+  document.getElementById('idea-input').value = "An app called ChoreQuest that gamifies household chores for families. Parents create quests (chores), kids complete them to earn points, level up their avatar, and unlock real-world rewards set by parents. It uses a shared family dashboard, streak tracking, and friendly sibling competition. Target market: families with kids aged 6-14 in the US.";
+  document.getElementById('pitch-zone').scrollIntoView({behavior:'smooth'});
+  showToast('Demo idea loaded! Hit PITCH IT to see the sharks in action.');
+}
+
+function exportMarkdown(){
+  if(!currentSession) return;
+  let md = `# SPARKTANK Pitch Report\n\n`;
+  md += `**Date:** ${new Date(currentSession.timestamp).toLocaleDateString()}\n`;
+  md += `**Mode:** ${currentSession.mode}\n\n`;
+  md += `## Your Idea\n\n${currentSession.idea}\n\n---\n\n`;
+  md += `## Shark Feedback\n\n`;
+  Object.entries(currentSession.responses||{}).forEach(([k,text])=>{
+    md += `### ${SHARKS[k].name} (${SHARKS[k].tag})\n\n${text}\n\n---\n\n`;
+  });
+  if(currentSession.scores){
+    md += `## Rubric Scores\n\n`;
+    RUBRIC_DIMS.forEach(d=>{md += `- **${d.label}:** ${currentSession.scores[d.key]||0}/10\n`});
+    md += `\n**Total: ${currentSession.total||0}/50**\n`;
+  }
+  download('sparktank-report.md', md);
+  showToast('Report exported!');
+}
+
+function exportHTML(){
+  if(!currentSession) return;
+  let html = `<!DOCTYPE html><html><head><title>SPARKTANK Report</title><style>body{font-family:sans-serif;max-width:800px;margin:2rem auto;color:#1a1a1a;line-height:1.7}h1{color:#E2231A}h2{border-bottom:2px solid #E2231A;padding-bottom:0.3rem}blockquote{border-left:4px solid #E2231A;padding-left:1rem;color:#555;margin:1rem 0}.score{background:#FDE9BC;border-radius:4px;padding:0.5rem 1rem;display:inline-block;font-weight:bold}</style></head><body>`;
+  html += `<h1>SPARKTANK Pitch Report</h1><p><strong>Date:</strong> ${new Date(currentSession.timestamp).toLocaleDateString()} | <strong>Mode:</strong> ${currentSession.mode}</p>`;
+  html += `<h2>Your Idea</h2><blockquote>${currentSession.idea}</blockquote>`;
+  Object.entries(currentSession.responses||{}).forEach(([k,text])=>{
+    html += `<h2>${SHARKS[k].emoji} ${SHARKS[k].name}</h2><p>${text.replace(/\n/g,'<br>')}</p>`;
+  });
+  if(currentSession.total) html += `<h2>Total Score</h2><div class="score">${currentSession.total}/50</div>`;
+  html += `</body></html>`;
+  download('sparktank-report.html', html);
+  showToast('HTML report saved!');
+}
+
+function copyShareLink(){
+  if(!currentSession) return;
+  const data = btoa(encodeURIComponent(JSON.stringify({idea:currentSession.idea,total:currentSession.total})));
+  const url = `${location.href.split('?')[0]}?pitch=${data}`;
+  navigator.clipboard.writeText(url).then(()=>showToast('Share link copied to clipboard!')).catch(()=>showToast('Copy this URL from your address bar'));
+}
+
+function download(filename, text){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+  a.download = filename;
+  a.click();
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// Check for shared pitch in URL
+(function(){
+  const params = new URLSearchParams(location.search);
+  const pitchData = params.get('pitch');
+  if(pitchData){
+    try{
+      const d = JSON.parse(decodeURIComponent(atob(pitchData)));
+      if(d.idea){
+        document.getElementById('idea-input').value = d.idea;
+        showToast(`Shared pitch loaded! Score: ${d.total||'?'}/50`);
+        setTimeout(()=>document.getElementById('pitch-zone').scrollIntoView({behavior:'smooth'}),500);
+      }
+    }catch(e){}
+  }
+})();
+</script>
+
+<!-- ═══════════════════════════════════════════
+     QR SHARE MODAL — One button, works instantly
+═══════════════════════════════════════════ -->
+<div id="qr-modal" style="display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.85);align-items:center;justify-content:center;padding:1rem">
+  <div style="background:#111;border:1px solid rgba(226,35,26,0.3);border-radius:10px;max-width:420px;width:100%;padding:2rem;text-align:center;position:relative">
+    
+    <!-- Close -->
+    <button onclick="closeQR()" style="position:absolute;top:1rem;right:1rem;background:transparent;border:none;color:#666;font-size:1.3rem;cursor:pointer;line-height:1">✕</button>
+
+    <!-- Lenovo badge -->
+    <svg viewBox="0 0 80 22" xmlns="http://www.w3.org/2000/svg" style="height:16px;margin-bottom:1rem">
+      <rect width="80" height="22" rx="2" fill="#E2231A"/>
+      <text x="40" y="16" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="white" letter-spacing="1.5">LENOVO</text>
+    </svg>
+
+    <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;letter-spacing:0.06em;color:#F5F5F5;margin-bottom:0.3rem">Share SPARKTANK</h2>
+    <p style="color:#666;font-size:0.82rem;margin-bottom:1.5rem">One tap — publish the app live and get a scannable QR</p>
+
+    <!-- State: idle -->
+    <div id="qr-idle">
+      <button onclick="publishAndQR()" style="background:#E2231A;color:white;border:none;padding:0.85rem 2.5rem;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;letter-spacing:0.1em;cursor:pointer;width:100%;transition:opacity 0.15s">
+        PUBLISH &amp; GET QR CODE
+      </button>
+      <p style="color:#444;font-size:0.75rem;margin-top:0.8rem">Uploads the app to a free public URL. No account needed.</p>
+    </div>
+
+    <!-- State: loading -->
+    <div id="qr-loading" style="display:none">
+      <div style="display:flex;gap:6px;justify-content:center;margin-bottom:1rem">
+        <div style="width:8px;height:8px;background:#E2231A;border-radius:50%;animation:sparkPulse 1.2s ease-in-out infinite"></div>
+        <div style="width:8px;height:8px;background:#E2231A;border-radius:50%;animation:sparkPulse 1.2s ease-in-out infinite;animation-delay:0.2s"></div>
+        <div style="width:8px;height:8px;background:#E2231A;border-radius:50%;animation:sparkPulse 1.2s ease-in-out infinite;animation-delay:0.4s"></div>
+      </div>
+      <p style="color:#888;font-size:0.9rem">Publishing app...</p>
+    </div>
+
+    <!-- State: success -->
+    <div id="qr-success" style="display:none">
+      <div id="qr-render" style="display:inline-block;background:white;padding:14px;border-radius:6px;margin-bottom:1rem"></div>
+      <p style="color:#aaa;font-size:0.78rem;margin-bottom:0.8rem">Point your phone camera at this code</p>
+      <div style="background:#0a0a0a;border:1px solid rgba(226,35,26,0.15);border-radius:4px;padding:0.6rem 0.8rem;display:flex;align-items:center;gap:0.5rem;margin-bottom:0.8rem">
+        <span id="live-url" style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#E2231A;flex:1;text-align:left;word-break:break-all"></span>
+        <button onclick="copyLiveUrl()" style="background:transparent;border:1px solid rgba(226,35,26,0.3);color:#E2231A;font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:3px;cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif">Copy</button>
+      </div>
+      <button onclick="publishAndQR()" style="background:transparent;border:1px solid rgba(226,35,26,0.25);color:#666;padding:0.4rem 1rem;border-radius:3px;font-family:'Inter',sans-serif;font-size:0.8rem;cursor:pointer">Regenerate</button>
+    </div>
+
+    <!-- State: error -->
+    <div id="qr-error" style="display:none">
+      <p style="color:#E2231A;font-size:0.9rem;margin-bottom:1rem" id="qr-error-msg">Upload failed. Try again.</p>
+      <button onclick="publishAndQR()" style="background:#E2231A;color:white;border:none;padding:0.7rem 2rem;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;letter-spacing:0.08em;cursor:pointer">Try Again</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+const APP_HTML = document.documentElement.outerHTML;
+
+function openQR() {
+  const m = document.getElementById('qr-modal');
+  m.style.display = 'flex';
+  setQRState('idle');
+}
+function closeQR() {
+  document.getElementById('qr-modal').style.display = 'none';
+}
+
+function setQRState(state) {
+  ['idle','loading','success','error'].forEach(s => {
+    document.getElementById('qr-' + s).style.display = s === state ? 'block' : 'none';
+  });
+}
+
+async function publishAndQR() {
+  setQRState('loading');
+  try {
+    // Try dpaste.com — free, no auth, serves raw content
+    const formData = new FormData();
+    formData.append('content', APP_HTML);
+    formData.append('syntax', 'html');
+    formData.append('expiry_days', '365');
+    formData.append('title', 'SPARKTANK by Lenovo');
+
+    const res = await fetch('https://dpaste.com/api/v2/', {
+      method: 'POST',
+      body: formData
+    });
+
+    if (!res.ok) throw new Error('dpaste failed: ' + res.status);
+    const data = await res.json();
+    // dpaste returns {"url": "https://dpaste.com/XXXX"}
+    // Append .txt to get raw content, but for HTML we need a different trick
+    // Actually use: view-source won't work. Use htmlpreview with raw URL
+    const pasteUrl = data.url;
+    // Convert to raw: dpaste.com/XXXX -> dpaste.com/XXXX.txt for raw
+    // But we want it to RENDER as HTML — use: 
+    // https://htmlpreview.github.io/?https://dpaste.com/XXXX.txt
+    const rawUrl = pasteUrl.replace('https://dpaste.com/', 'https://dpaste.com/') + '.txt';
+    const renderUrl = 'https://htmlpreview.github.io/?' + rawUrl;
+    showQRCode(renderUrl);
+  } catch(e) {
+    // Fallback: try 0x0.st
+    try {
+      const blob = new Blob([APP_HTML], {type: 'text/html'});
+      const fd = new FormData();
+      fd.append('file', blob, 'sparktank.html');
+      const r2 = await fetch('https://0x0.st', {method:'POST', body: fd});
+      if (!r2.ok) throw new Error('0x0 failed');
+      const url = (await r2.text()).trim();
+      showQRCode(url);
+    } catch(e2) {
+      document.getElementById('qr-error-msg').textContent = 'Could not publish automatically. Try netlify.com/drop — drag sparktank.html, paste the URL here.';
+      setQRState('error');
+    }
+  }
+}
+
+function showQRCode(url) {
+  document.getElementById('live-url').textContent = url;
+  const container = document.getElementById('qr-render');
+  container.innerHTML = '';
+  new QRCode(container, {
+    text: url,
+    width: 200,
+    height: 200,
+    colorDark: '#000000',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+  setQRState('success');
+}
+
+function copyLiveUrl() {
+  const url = document.getElementById('live-url').textContent;
+  navigator.clipboard.writeText(url).then(() => showToast('Link copied!')).catch(() => {});
+}
+
+// Close modal on backdrop click
+document.getElementById('qr-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeQR();
+});
+</script>
+
+</body>
+</html>
